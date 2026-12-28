@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="面向法学论文写作的期刊负面清单查询，依据华东政法大学2024年版目录及拟新增名单。">
+<meta name="theme-color" content="#f7f7f3">
+<title>刊鉴 · 法学期刊负面清单查询</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="matcher.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./" aria-label="刊鉴首页"><span class="mark" aria-hidden="true">刊</span><span>刊鉴 <small>JOURNAL INDEX</small></span></a><div class="top-actions"><div class="palette" aria-label="页面配色">
+<button type="button" data-theme="green" aria-label="松间绿" title="松间绿" aria-pressed="true"></button>
+<button type="button" data-theme="pink" aria-label="雾粉" title="雾粉" aria-pressed="false"></button>
+<button type="button" data-theme="blue" aria-label="浅蓝" title="浅蓝" aria-pressed="false"></button>
+<button type="button" data-theme="yellow" aria-label="暖杏黄" title="暖杏黄" aria-pressed="false"></button>
+</div><a class="toplink" href="#source">数据来源</a></div></header>
+<main>
+<section class="hero">
+<h1>法学期刊负面清单<span>查询</span></h1>
+<p class="intro">核对期刊名录，为法学论文写作提供参考。</p>
+<div class="mode-tabs" role="tablist" aria-label="查询模式">
+<button type="button" role="tab" id="tab-journal" aria-selected="true" aria-controls="search-panel" data-mode="journal">按期刊名称查询</button>
+<button type="button" role="tab" id="tab-ref" aria-selected="false" aria-controls="search-panel" data-mode="ref" tabindex="-1">按参考文献检测</button>
+</div>
+<div id="search-panel" role="tabpanel" aria-labelledby="tab-journal">
+<form id="searchForm" role="search">
+<div class="multibox" id="multiInput">
+<label for="multiText" id="multiLabel">期刊名称</label>
+<textarea id="multiText" rows="6" spellcheck="false"></textarea>
+<div class="multi-actions"><span id="multiCount" class="input-count">0 条</span><button type="button" class="textbutton" id="multiClear">清空</button><button type="submit" class="submit">开始检测</button></div>
+</div>
+</form>
+<div class="examples" id="examples"></div>
+<div class="mode-help" id="modeHelp">一行一个期刊名称，支持单条或批量查询。</div>
+<details class="usage" id="usage">
+<summary>使用说明</summary>
+<ul>
+<li>按期刊名称查询：输入一个或多个刊名，每行一个（也可使用分号），自动去除相同刊名。不要输入论文题目、作者或 DOI。部分匹配需核对完整刊名及版本。</li>
+<li>按参考文献检测：支持单条或批量粘贴知网常见 GB/T 7714 格式（[J]、[J/OL]）及法学常见“载《刊名》某年第某期”的引注，也可每行输入“论文题目 | 期刊名称”。仅凭论文题目无法查出期刊。页内文献示例系虚构，仅用于演示。</li>
+<li>无法识别的文献需人工核对，非期刊文献另行标记；本站不联网检索论文。</li>
+<li>查询在浏览器本地完成，本站不上传或保存你的搜索记录；仅在本地记住配色偏好。</li>
+</ul>
+</details>
+</div>
+</section>
+<section class="results" aria-label="查询结果">
+<div class="resulthead"><h2 id="heading">目录概览</h2><button id="browse" class="textbutton" type="button">查看全部目录</button></div>
+<div id="output" aria-live="polite"></div>
+</section>
+<aside class="rule"><span class="info" aria-hidden="true">i</span><div><strong>另有一项通用规则</strong><p>原表列明：除核心期刊以外的所有“旬刊”。仅凭刊名不能判断是否触及此规则，请结合期刊实际出刊频率与核心期刊身份核实。</p></div></aside>
+<footer id="source">
+<div><strong>数据来源</strong><p>华东政法大学负面清单期刊目录（2024年版）</p><a href="https://fxx.yangtzeu.edu.cn/info/1013/4212.htm" target="_blank" rel="noopener noreferrer">长江大学法学院 · 原始文件获取页面</a></div>
+<section class="statement" aria-labelledby="statement-title">
+<h2 id="statement-title">使用与免责声明</h2>
+<p>本站仅供个人学习、学术研究与非商业交流，禁止将本站用于商业用途或营利活动。</p>
+<p>本站为独立制作的非官方查询工具，不代表华东政法大学及相关期刊的官方立场、授权或背书。原始数据来源见上方，相关权利归原权利人所有。</p>
+<p>查询结果仅反映所收录的2024年版文件，不代表对期刊或单篇论文的质量评价。拟新增名单不等于正式列入；未检索到也不代表期刊合格。请以所在学校及相关机构的现行正式文件为准。</p>
+<p>本站不保证资料的完整性、准确性与时效性，不作为投稿、学术评价或评奖评优的唯一依据。使用者应自行核实相关信息。</p>
+</section>
+<div class="bottom"><span class="credits">制作 <b>iseneni</b><span class="credit-plus"> × </span><b>ChatGPT</b></span><span>刊鉴 · V1.4</span></div>
+</footer>
+</main>
+</body></html>
